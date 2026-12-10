@@ -70,27 +70,9 @@ vim.api.nvim_create_user_command("LspRestart", "lsp restart", {
 --     end,
 -- })
 
--- Neovim 0.12 实验性的 ui2：不再有 "Press ENTER" 提示（noice.nvim 已在 disabled.lua 关闭）
+-- Neovim 0.13 实验性的 ui2
 require("vim._core.ui2").enable({
-    enable = true,
-    msg = { -- Options related to the message module.
-        ---@type 'cmd'|'msg' Default message target, either in the
-        ---cmdline or in a separate ephemeral message window.
-        ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target
-        ---or table mapping |ui-messages| kinds and triggers to a target.
-        targets = "cmd",
-        cmd = { -- Options related to messages in the cmdline window.
-            height = 0.5, -- Maximum height while expanded for messages beyond 'cmdheight'.
-        },
-        dialog = { -- Options related to dialog window.
-            height = 0.5, -- Maximum height.
-        },
-        msg = { -- Options related to msg window.
-            height = 0.5, -- Maximum height.
-            timeout = 4000, -- Time a message is visible in the message window.
-        },
-        pager = { -- Options related to message window.
-            height = 0.5, -- Maximum height.
-        },
+    msg = {
+        pager = { height = 0.5 },
     },
 })
